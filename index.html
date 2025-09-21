@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Investigation Orchestrator</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Google+Sans:wght@500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="material-symbols-rounded">hub</span>
+          <div>
+            <h1>Packet Reasoner</h1>
+            <p>Multi-agent orchestration for PCAP investigations</p>
+          </div>
+        </div>
+        <div class="session-meta">
+          <span class="meta-pill">
+            <span class="material-symbols-rounded">cloud_upload</span>
+            slow-dns-case.pcap
+          </span>
+          <span class="meta-pill primary">
+            <span class="material-symbols-rounded">sync</span>
+            Live investigation in progress
+          </span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="stage stage-upload card">
+          <div class="stage-label">阶段一 · 上传完成</div>
+          <h2>1 service has found.</h2>
+          <p class="stage-subtitle">
+            捕获点 A 的拓扑链路建立完成，捕获文件已准备就绪。
+          </p>
+          <div class="topology">
+            <div class="topology-node">
+              <span class="material-symbols-rounded">person</span>
+              Client
+            </div>
+            <div class="topology-node muted">
+              <span class="material-symbols-rounded">router</span>
+              网络设备
+            </div>
+            <div class="topology-node highlight">
+              <span class="material-symbols-rounded">radio_button_checked</span>
+              捕获点 A
+            </div>
+            <div class="topology-node muted">
+              <span class="material-symbols-rounded">router</span>
+              网络设备
+            </div>
+            <div class="topology-node">
+              <span class="material-symbols-rounded">dns</span>
+              Server
+            </div>
+          </div>
+          <div class="holding card">
+            <span class="material-symbols-rounded">hourglass_top</span>
+            <div>
+              <p class="holding-title">请告诉我你想要怎么分析</p>
+              <p class="holding-sub">我已经准备好了捕获数据，等待你的指令。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage stage-investigation">
+          <div class="stage-label">阶段二 · 实时分析</div>
+          <div class="analysis-layout">
+            <div class="conversation-column">
+              <article class="card conversation-header">
+                <h2>DNS 服务访问缓慢？</h2>
+                <p class="subtitle">slow-dns-case.pcap</p>
+                <p class="understanding">
+                  我将检查 DNS 解析链路、服务流的关联以及 TCP 延迟，定位瓶颈点。
+                </p>
+              </article>
+
+              <article class="card live-run">
+                <header>
+                  <div class="status-chip running">
+                    <span class="material-symbols-rounded">play_circle</span>
+                    Running
+                  </div>
+                  <span class="elapsed">用时 08:23</span>
+                </header>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 68%"></div>
+                </div>
+                <div class="progress-meta">
+                  <span>已完成 7 / 10 个节点</span>
+                  <span>当前：TCP Latency Agent</span>
+                </div>
+                <ul class="run-breakdown">
+                  <li class="completed">
+                    <span class="material-symbols-rounded">task_alt</span>
+                    Capture Overview Agent
+                    <span class="micro">10-min capture, TCP heavy; no loss.</span>
+                  </li>
+                  <li class="completed">
+                    <span class="material-symbols-rounded">task_alt</span>
+                    Flow Table Agent
+                    <span class="micro">45,213 flows; DNS responses 2,134.</span>
+                  </li>
+                  <li class="parallel">
+                    <span class="material-symbols-rounded">call_split</span>
+                    Parallel branches executing
+                  </li>
+                  <li class="running">
+                    <span class="material-symbols-rounded">progress_activity</span>
+                    TCP Latency Agent
+                    <span class="micro">Profiling cohort handshake & app gap…</span>
+                  </li>
+                  <li class="pending">
+                    <span class="material-symbols-rounded">schedule</span>
+                    Evidence Diff Agent
+                    <span class="micro">等待 DNS vs Service 对比。</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="card result-card">
+                <header>
+                  <div>
+                    <h3>结果卡片 · DNS investigation</h3>
+                    <p class="subtitle">完成后可再次展开 DAG</p>
+                  </div>
+                  <button class="ghost-button">
+                    <span class="material-symbols-rounded">visibility</span>
+                    打开 DAG
+                  </button>
+                </header>
+                <p>
+                  运行完成后将收起 DAG，保留关键信息。点击可重新查看节点执行详情。
+                </p>
+              </article>
+
+              <article class="card conversation-stream">
+                <h3>对话记录</h3>
+                <div class="message user">
+                  <span class="avatar">U</span>
+                  <div>
+                    <p class="meta">你 · 09:18</p>
+                    <p>DNS 服务访问很慢，帮我看一下瓶颈。</p>
+                  </div>
+                </div>
+                <div class="message agent">
+                  <span class="avatar">A</span>
+                  <div>
+                    <p class="meta">Packet Reasoner · 09:18</p>
+                    <p>
+                      明白。我会先确认捕获窗口与协议分布，再构建流表，随后并行分析
+                      DNS 正常性以及服务流的延迟。
+                    </p>
+                  </div>
+                </div>
+                <div class="message agent skeleton">
+                  <span class="avatar">A</span>
+                  <div>
+                    <p class="meta">Packet Reasoner · 处理中…</p>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line short"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="dag-column">
+              <article class="card dag-runner">
+                <header>
+                  <div>
+                    <h3>DAG Runner</h3>
+                    <p>自动加载并高亮当前节点</p>
+                  </div>
+                  <button class="ghost-button">
+                    <span class="material-symbols-rounded">close_fullscreen</span>
+                    收起
+                  </button>
+                </header>
+                <div class="dag-timeline">
+                  <div class="dag-node completed agent">
+                    <div class="node-header">
+                      <span class="chip">Agent</span>
+                      <span class="status-chip completed">
+                        <span class="material-symbols-rounded">check_circle</span>
+                        Completed · 1.9s
+                      </span>
+                    </div>
+                    <h4>捕获概览</h4>
+                    <p class="micro">10 分钟捕获，TCP 占 84.7%，未发现丢包。</p>
+                  </div>
+
+                  <div class="dag-node completed agent">
+                    <div class="node-header">
+                      <span class="chip">Agent</span>
+                      <span class="status-chip completed">
+                        <span class="material-symbols-rounded">check_circle</span>
+                        Completed · 3.8s
+                      </span>
+                    </div>
+                    <h4>流表构建</h4>
+                    <p class="micro">共 45,213 个流，DNS 响应 2,134 条。</p>
+                  </div>
+
+                  <div class="dag-branch">
+                    <div class="branch-label">
+                      <span class="material-symbols-rounded">call_split</span>
+                      Branch A · DNS correctness & RTT
+                    </div>
+                    <div class="branch-content">
+                      <div class="dag-node completed agent">
+                        <div class="node-header">
+                          <span class="chip">Agent</span>
+                          <span class="status-chip completed">
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Completed · 2.4s
+                          </span>
+                        </div>
+                        <h4>DNS Agent</h4>
+                        <p class="micro">DNS 快速且干净，p95 ≈ 35 ms。</p>
+                      </div>
+                      <div class="dag-node completed tool">
+                        <div class="node-header">
+                          <span class="chip tool">Tool</span>
+                          <span class="status-chip completed">
+                            <span class="material-symbols-rounded">fact_check</span>
+                            完成
+                          </span>
+                        </div>
+                        <h4>dns.rttStats()</h4>
+                        <p class="micro">p50 18 ms · p99 49 ms</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dag-branch">
+                    <div class="branch-label">
+                      <span class="material-symbols-rounded">call_split</span>
+                      Branch B · Link DNS answers → service flows
+                    </div>
+                    <div class="branch-content">
+                      <div class="dag-node completed agent">
+                        <div class="node-header">
+                          <span class="chip">Agent</span>
+                          <span class="status-chip completed">
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Completed · 2.1s
+                          </span>
+                        </div>
+                        <h4>Service Correlator</h4>
+                        <p class="micro">SNI=api.example.com，锁定 203.0.113.10。</p>
+                      </div>
+                      <div class="dag-node running agent">
+                        <div class="node-header">
+                          <span class="chip">Agent</span>
+                          <span class="status-chip running">
+                            <span class="material-symbols-rounded">progress_activity</span>
+                            Running · 6.7s
+                          </span>
+                        </div>
+                        <h4>TCP Latency Agent</h4>
+                        <p class="micro">网络正常，应用响应疑似延迟。</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dag-node pending agent">
+                    <div class="node-header">
+                      <span class="chip">Agent</span>
+                      <span class="status-chip pending">
+                        <span class="material-symbols-rounded">schedule</span>
+                        Pending
+                      </span>
+                    </div>
+                    <h4>Evidence Diff Agent</h4>
+                    <p class="micro">准备比较 DNS 与服务端等待时间。</p>
+                  </div>
+
+                  <div class="dag-node pending agent">
+                    <div class="node-header">
+                      <span class="chip">Agent</span>
+                      <span class="status-chip pending">
+                        <span class="material-symbols-rounded">schedule</span>
+                        Pending
+                      </span>
+                    </div>
+                    <h4>Narrative Agent</h4>
+                    <p class="micro">生成最终总结和可视化。</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="tool-drawer card">
+              <header>
+                <div>
+                  <h3>dns.rttStats()</h3>
+                  <p>Overview · Branch A</p>
+                </div>
+                <button class="ghost-button">
+                  <span class="material-symbols-rounded">close</span>
+                </button>
+              </header>
+              <section class="drawer-section">
+                <h4>Overview</h4>
+                <p>
+                  采样 2,134 个 DNS 响应，生成 RTT CDF，并计算 p50/p95/p99 指标。
+                </p>
+                <div class="chart-card">
+                  <div class="chart-header">
+                    <span class="material-symbols-rounded">stacked_line_chart</span>
+                    DNS RTT CDF
+                  </div>
+                  <div class="chart-cdf">
+                    <div class="cdf-line"></div>
+                    <div class="axis-label axis-x">RTT (ms)</div>
+                    <div class="axis-label axis-y">累积分布</div>
+                  </div>
+                </div>
+              </section>
+              <section class="drawer-section advanced">
+                <header>
+                  <h4>Advanced</h4>
+                  <span class="chip subtle">折叠</span>
+                </header>
+                <ul>
+                  <li>输入：percentile=[50,95,99]</li>
+                  <li>解码器：dns.v4.2 · 时区 UTC</li>
+                  <li>返回：p50 18ms · p95 35ms · p99 49ms</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="stage stage-summary card">
+          <div class="stage-label">阶段三 · 分析总结</div>
+          <header>
+            <h2>Summary · DNS healthy，瓶颈来自服务端响应</h2>
+            <p>
+              共执行 9 个代理节点、12 个工具调用。DNS 与网络延迟正常，应用层响应平均等待
+              720 ms。
+            </p>
+          </header>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <h3>Wait Budget Breakdown</h3>
+              <div class="wait-budget">
+                <div class="bar dns" style="width: 12%">
+                  <span>DNS 35ms</span>
+                </div>
+                <div class="bar network" style="width: 18%">
+                  <span>网络握手 41ms</span>
+                </div>
+                <div class="bar app" style="width: 70%">
+                  <span>应用响应 720ms</span>
+                </div>
+              </div>
+            </div>
+            <div class="summary-card">
+              <h3>重点洞察</h3>
+              <ul class="insight-list">
+                <li>DNS RTT p95 ≈ 35ms，零 SERVFAIL/NXDOMAIN。</li>
+                <li>服务流握手稳定，重传率 0.3%。</li>
+                <li>应用层首次 payload 平均等待 720ms，是主要瓶颈。</li>
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h3>数据流明细</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Flow</th>
+                    <th>RTT</th>
+                    <th>App Gap</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>203.0.113.10:443 ↔︎ Client</td>
+                    <td>22 ms</td>
+                    <td>650 ms</td>
+                    <td>OK</td>
+                  </tr>
+                  <tr>
+                    <td>203.0.113.10:443 ↔︎ Client</td>
+                    <td>25 ms</td>
+                    <td>780 ms</td>
+                    <td>慢</td>
+                  </tr>
+                  <tr>
+                    <td>203.0.113.10:443 ↔︎ Client</td>
+                    <td>31 ms</td>
+                    <td>1.8 s</td>
+                    <td>告警</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="composer">
+        <div class="input-wrapper">
+          <span class="material-symbols-rounded">chat_bubble</span>
+          <input type="text" placeholder="继续提问，或输入新的分析目标" />
+        </div>
+        <button class="primary-btn">
+          <span class="material-symbols-rounded">send</span>
+          发送
+        </button>
+      </footer>
+    </div>
+  </body>
+</html>
